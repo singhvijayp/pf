@@ -254,6 +254,106 @@ a {
     background: #d4d4d8;
 }
 
+.home-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-image: radial-gradient(ellipse at 50% 42%, rgba(161, 161, 170, 0.08), transparent 62%);
+}
+
+.home-page .top-bar {
+    width: 100%;
+    max-width: none;
+    padding: 1.25rem clamp(1.5rem, 4vw, 4rem);
+    justify-content: flex-end;
+    align-items: center;
+    box-sizing: border-box;
+}
+
+.home-page .theme-icon {
+    padding: 0.55rem 0.7rem;
+    border-radius: 50%;
+    transition: color 0.25s ease, background-color 0.25s ease;
+}
+
+.home-page .theme-icon:hover {
+    color: var(--text);
+    background-color: rgba(161, 161, 170, 0.12);
+}
+
+.home-page .main-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem clamp(1.5rem, 4vw, 4rem);
+    text-align: center;
+}
+
+.home-page .main-groups {
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    gap: 1.8rem;
+}
+
+.home-page .group-row {
+    width: 100%;
+    max-width: 48rem;
+    margin: 0 auto;
+    white-space: normal;
+}
+
+.home-page .group-left {
+    min-width: 0;
+    gap: 1.2rem;
+}
+
+.home-page .group-links {
+    font-size: clamp(2.2rem, 3.8vw, 2.8rem);
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+}
+
+.home-page .group-note {
+    font-size: 1.2rem;
+}
+
+.home-page .socials {
+    width: 100%;
+    max-width: 960px;
+    margin: 2.25rem auto 0;
+    justify-content: center;
+}
+
+.home-page .socials a {
+    font-size: 1.65rem;
+}
+
+.home-page .reply-text {
+    width: 100%;
+    max-width: 960px;
+    margin: 0.65rem auto 0;
+    text-align: center;
+}
+
+.home-page .bottom-section {
+    width: 100%;
+    max-width: none;
+    margin: auto 0 0;
+    padding: 1.5rem clamp(1.5rem, 4vw, 4rem) 2rem;
+}
+
+.home-page .todo-section {
+    white-space: normal;
+}
+
+.home-page .bottom-link {
+    font-size: 1.1rem;
+}
+
 /* =========================================
    ABOUT PAGE
 ========================================= */
@@ -1956,6 +2056,86 @@ body.light .blog-card {
 
 /* Mobile */
 @media (max-width: 768px) {
+
+    .home-page .top-bar {
+        padding: 0.85rem 1rem;
+    }
+
+    .home-page .theme-icon {
+        font-size: 1.5rem;
+    }
+
+    .home-page .main-content {
+        flex: 1;
+        margin: 0 auto;
+        padding: 1.5rem 1rem 2rem;
+    }
+
+    .home-page .main-groups {
+        gap: 0.6rem;
+    }
+
+    .home-page .group-row {
+        align-items: flex-start;
+        gap: 0.5rem;
+        padding: 0.75rem 0;
+    }
+
+    .home-page .group-left {
+        flex: 1;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+    }
+
+    .home-page .group-tag {
+        min-width: 0;
+        font-size: 1.05rem;
+    }
+
+    .home-page .group-links {
+        flex: 1;
+        min-width: 0;
+        font-size: clamp(1.4rem, 5vw, 1.8rem);
+    }
+
+    .home-page .group-note {
+        font-size: 1rem;
+    }
+
+    .home-page .socials {
+        margin: 1.5rem 0 0;
+        gap: 1rem;
+        justify-content: center;
+    }
+
+    .home-page .socials a {
+        font-size: 1.35rem;
+    }
+
+    .home-page .reply-text {
+        margin: 0.4rem 0 0;
+        font-size: 0.8rem;
+        text-align: center;
+    }
+
+    .home-page .bottom-section {
+        grid-template-columns: 1fr 1fr;
+        align-items: end;
+        gap: 0.75rem;
+        padding: 1rem 1rem 1.25rem;
+    }
+
+    .home-page .todo-list {
+        font-size: 0.95rem;
+    }
+
+    .home-page .bottom-links {
+        gap: 0.3rem;
+    }
+
+    .home-page .bottom-link {
+        font-size: 0.95rem;
+    }
 
     .top-bar {
         padding: 1.5rem;
