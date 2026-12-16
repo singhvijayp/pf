@@ -1963,9 +1963,13 @@ body.light .blog-card {
     }
 
     .photo-card {
-        width: min(90%, 420px);
+        width: min(370px, calc(100% - 2rem));
         margin-bottom: 2.5rem;
-        padding: 16px 16px 22px;
+        padding: 18px 18px 22px;
+    }
+
+    .photo-card img {
+        aspect-ratio: 1;
     }
 
     .about-handle {
