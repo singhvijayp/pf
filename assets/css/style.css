@@ -438,6 +438,14 @@ a {
     }
 }
 
+@media (min-width: 769px) and (max-width: 999px) {
+    .about-panels {
+        width: calc(100% - 3rem);
+        max-width: 906px;
+        margin: 3rem auto 0;
+    }
+}
+
 @media (min-width: 1000px) {
     .about-page {
         display: grid;
