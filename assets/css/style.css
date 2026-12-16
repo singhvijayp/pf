@@ -1351,7 +1351,7 @@ body.light .blog-card {
     position: relative;
     overflow: hidden;
     margin-bottom: 0.8rem;
-    padding: 9px;
+    padding: 6px;
     break-inside: avoid;
     cursor: pointer;
     border: 1px solid rgba(104, 87, 64, 0.22);
@@ -1370,7 +1370,7 @@ body.light .blog-card {
 
 .gallery-overlay {
     position: absolute;
-    inset: 9px;
+    inset: 6px;
     background: rgba(0, 0, 0, 0.55);
 
     display: flex;
