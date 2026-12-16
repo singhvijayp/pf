@@ -1,6 +1,7 @@
 @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Reenie+Beanie&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
 
 :root {
@@ -46,7 +47,7 @@ body {
 }
 
 body {
-    font-family: 'Caveat', cursive;
+    font-family: 'Comfortaa', sans-serif;
     background-color: var(--bg);
     color: var(--text);
     margin: 0;
@@ -104,6 +105,7 @@ a {
 
 /* Hover preview */
 .hover-preview {
+    font-family: "Reenie Beanie", cursive;
     height: 40px;
     display: flex;
     align-items: center;
@@ -111,7 +113,7 @@ a {
     margin-top: 2rem;
     margin-bottom: 1rem;
     color: white;
-    font-size: 1.6rem;
+    font-size: 2rem;
     opacity: 0;
     filter: blur(10px);
     transition: opacity 0.25s ease, filter 0.25s ease;
@@ -293,7 +295,7 @@ a {
 }
 
 .about-text p {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
     font-size: 1rem;
     line-height: 1.7;
     color: var(--text);
@@ -320,7 +322,7 @@ a {
 }
 
 .notes-text p {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
     margin: 0;
     line-height: 1.7rem;
     color: var(--text);
@@ -613,7 +615,7 @@ a {
 }
 
 .journey-content li {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
     font-size: 1.1rem;
     margin-bottom: 0.5rem;
     opacity: 0.9;
@@ -766,7 +768,7 @@ a {
 }
 
 .experience-list li {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
     margin-bottom: 0.5rem;
 
     opacity: 0.9;
@@ -839,7 +841,7 @@ a {
 }
 
 .blog-card p {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
     color: var(--muted);
     font-size: 1.1rem;
     line-height: 1.5;
@@ -1122,7 +1124,7 @@ body.light .blog-card {
 /* text */
 
 .philosophy-text {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
     font-size: 1.1rem;
 
     line-height: 1.9;
@@ -1192,7 +1194,7 @@ body.light .blog-card {
 }
 
 .playground-subtitle {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     font-size: 1rem;
 
@@ -1276,7 +1278,7 @@ body.light .blog-card {
 /* desc */
 
 .play-desc {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     color: var(--muted);
 
@@ -1337,7 +1339,7 @@ body.light .blog-card {
 }
 
 .life-subtitle {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     font-size: 1rem;
 
@@ -1396,7 +1398,7 @@ body.light .blog-card {
 /* CONTENT */
 
 .life-content {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     font-size: 1.05rem;
 
@@ -1431,7 +1433,7 @@ body.light .blog-card {
 }
 
 .recommend-subtitle {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     font-size: 1rem;
 
@@ -1500,7 +1502,7 @@ body.light .blog-card {
 .recommend-item p {
     margin-top: 0.25rem;
 
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     color: var(--muted);
 
@@ -1533,7 +1535,7 @@ body.light .blog-card {
 }
 
 .uses-subtitle {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     font-size: 1rem;
 
@@ -1602,7 +1604,7 @@ body.light .blog-card {
 .uses-item p {
     margin-top: 0.25rem;
 
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     color: var(--muted);
 
@@ -1656,7 +1658,7 @@ body.light .blog-card {
 /* INTRO */
 
 .post-intro {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     font-size: 1.15rem;
 
@@ -1681,7 +1683,7 @@ body.light .blog-card {
 
 .post-content p,
 .post-content li {
-    font-family: 'Inter', sans-serif;
+    font-family: 'Lexend', sans-serif;
 
     font-size: 1.05rem;
 
