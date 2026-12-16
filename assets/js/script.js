@@ -24,6 +24,39 @@ if (themeIcon) {
     });
 }
 
+// ABOUT PHOTO TOGGLE
+
+const photoCard = document.querySelector('.photo-card');
+if (photoCard) {
+    const photo = photoCard.querySelector('img');
+    const photos = [
+        {
+            src: '../assets/images/usual.jpg',
+            alt: 'Me in casual clothes',
+            caption: 'me, usually'
+        },
+        {
+            src: '../assets/images/traditionals.jpg',
+            alt: 'Me wearing traditional clothes',
+            caption: 'me but in traditionals'
+        }
+    ];
+
+    const caption = photoCard.querySelector('.photo-caption');
+    if (photo && caption) {
+        const showPhoto = (index) => {
+            photo.src = photos[index].src;
+            photo.alt = photos[index].alt;
+            caption.textContent = photos[index].caption;
+        };
+
+        photoCard.addEventListener('pointerenter', () => showPhoto(1));
+        photoCard.addEventListener('pointerleave', () => showPhoto(0));
+        photoCard.addEventListener('focus', () => showPhoto(1));
+        photoCard.addEventListener('blur', () => showPhoto(0));
+    }
+}
+
 // =========================
 // HOVER PREVIEW
 // =========================
