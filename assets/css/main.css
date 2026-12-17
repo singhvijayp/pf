@@ -1239,6 +1239,10 @@ body.light .blog-card {
     font-weight: 600;
 }
 
+.post-title.idea-title {
+    font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
 
 
 .post-intro {
