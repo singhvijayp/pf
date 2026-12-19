@@ -17,7 +17,7 @@
 }
 
 .icon-offline {
-  content: -webkit-image-set( url(../images/sprite_0.png) 1x, url(../images/sprite_0.png) 2x);
+  content: -webkit-image-set( url(/images/game/sprite_0.png) 1x, url(/images/game/sprite_0.png) 2x);
   position: relative;
 }
 
