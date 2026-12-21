@@ -97,3 +97,52 @@ document.querySelectorAll('.socials a').forEach(link => {
     link.addEventListener('mouseenter', () => show(text));
     link.addEventListener('mouseleave', hide);
 });
+
+// =========================
+// HOME PAGE ENHANCEMENTS
+// =========================
+if (document.body.classList.contains('home-page')) {
+    const siteHeader = document.getElementById('siteHeader');
+    const updateHeader = () => {
+        if (!siteHeader) return;
+        siteHeader.classList.toggle('is-scrolled', window.scrollY > 12);
+    };
+    updateHeader();
+    window.addEventListener('scroll', updateHeader, { passive: true });
+
+    const navLinks = Array.from(document.querySelectorAll('.home-nav a[href^="#"]'));
+    const sections = Array.from(document.querySelectorAll('.home-section[id]'));
+
+    if ('IntersectionObserver' in window) {
+        const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (!reducedMotion) {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+            sections.forEach(section => {
+                section.classList.add('home-reveal-ready');
+                revealObserver.observe(section);
+            });
+        }
+
+        if (navLinks.length) {
+            const navObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (!entry.isIntersecting) return;
+                    const id = entry.target.getAttribute('id');
+                    navLinks.forEach(link => {
+                        link.classList.toggle('is-active', link.getAttribute('href') === `#${id}`);
+                    });
+                });
+            }, { rootMargin: '-35% 0px -55% 0px' });
+
+            sections.forEach(section => navObserver.observe(section));
+        }
+    }
+}
