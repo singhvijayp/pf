@@ -1005,3 +1005,271 @@
   buildSequence('http');
   buildOsi();
 })();
+
+/* =================================================================
+   security learning journal
+   ================================================================= */
+(function () {
+  'use strict';
+
+  if (!document.getElementById('note-form') || !document.getElementById('notes')) return;
+
+  /* ---------------------------------------------------------------
+     storage & state
+  ---------------------------------------------------------------- */
+  var KEY = 'security-journal-v1';
+  var $ = function (id) { return document.getElementById(id); };
+  var state = { notes: [], questions: [], filter: 'all', seeded: false };
+
+  function load() {
+    try {
+      var raw = window.localStorage.getItem(KEY);
+      if (raw) {
+        var d = JSON.parse(raw);
+        if (d && Array.isArray(d.notes)) {
+          state.notes = d.notes;
+          state.questions = Array.isArray(d.questions) ? d.questions : [];
+          state.seeded = !!d.seeded;
+          return;
+        }
+      }
+    } catch (e) { /* storage unavailable */ }
+    state.notes = [
+      {
+        id: 'ex1',
+        topic: 'sql injection',
+        lab: 'example lab',
+        summary: 'untrusted input ends up inside a database query. parameterised queries keep data and commands separate. still unsure how second-order injection differs.',
+        ts: Date.now(),
+        example: true
+      },
+      {
+        id: 'ex2',
+        topic: 'cross-site scripting',
+        lab: 'example lab',
+        summary: 'a page reflects or stores user input without encoding, so it runs as script in another visitor\u2019s browser. next: compare output encoding with content security policy.',
+        ts: Date.now() - 1,
+        example: true
+      }
+    ];
+    state.questions = [
+      {
+        id: 'exq1',
+        text: 'when does input validation help, and when is output encoding the real fix?',
+        done: false
+      }
+    ];
+    save();
+  }
+
+  function save() {
+    try {
+      window.localStorage.setItem(KEY, JSON.stringify({
+        notes: state.notes,
+        questions: state.questions,
+        seeded: true
+      }));
+    } catch (e) { /* storage unavailable */ }
+  }
+
+  /* ---------------------------------------------------------------
+     helpers
+  ---------------------------------------------------------------- */
+  function uid() {
+    return Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function fmt(ts) {
+    try {
+      return new Date(ts).toLocaleDateString(undefined, {
+        day: 'numeric',
+        month: 'short',
+        year: 'numeric'
+      }).toLowerCase();
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function topics() {
+    var seen = {};
+    state.notes.forEach(function (n) { seen[n.topic.toLowerCase()] = 1; });
+    return Object.keys(seen).sort();
+  }
+
+  /* ---------------------------------------------------------------
+     rendering
+  ---------------------------------------------------------------- */
+  function renderChips() {
+    var box = $('chips');
+    box.textContent = '';
+    var list = ['all'].concat(topics());
+    if (list.indexOf(state.filter) < 0) state.filter = 'all';
+
+    list.forEach(function (t) {
+      var b = el('button', 'chip', t);
+      b.type = 'button';
+      b.setAttribute('aria-pressed', String(state.filter === t));
+      b.onclick = function () { state.filter = t; render(); };
+      box.appendChild(b);
+    });
+
+    var dl = $('topic-list');
+    dl.textContent = '';
+    topics().forEach(function (t) {
+      var opt = document.createElement('option');
+      opt.value = t;
+      dl.appendChild(opt);
+    });
+  }
+
+  function renderNotes() {
+    var q = $('search').value.trim().toLowerCase();
+    var out = state.notes.filter(function (n) {
+      if (state.filter !== 'all' && n.topic.toLowerCase() !== state.filter) return false;
+      if (!q) return true;
+      return (n.topic + ' ' + n.lab + ' ' + n.summary).toLowerCase().indexOf(q) >= 0;
+    }).sort(function (a, b) { return b.ts - a.ts; });
+
+    var ul = $('notes');
+    ul.textContent = '';
+    $('count').textContent = state.notes.length ? (out.length + ' of ' + state.notes.length + ' notes') : '';
+
+    if (!out.length) {
+      var msg = state.notes.length
+        ? 'no notes match. try another search or topic.'
+        : 'no notes yet. save your first one above.';
+      ul.appendChild(el('li', 'empty', msg));
+      return;
+    }
+
+    out.forEach(function (n) {
+      var li = el('li', 'note');
+      li.appendChild(el('h3', null, n.topic.toLowerCase()));
+      li.appendChild(el('p', null, n.summary));
+
+      var meta = el('div', 'meta');
+      meta.appendChild(el('span', 'tag', '#' + n.topic.toLowerCase().replace(/\s+/g, '-')));
+      meta.appendChild(el('span', null, 'from ' + n.lab));
+      meta.appendChild(el('span', null, fmt(n.ts)));
+      if (n.example) meta.appendChild(el('span', 'ex', 'example'));
+      meta.appendChild(el('span', 'spacer'));
+
+      var del = el('button', 'btn ghost', 'delete');
+      del.type = 'button';
+      del.setAttribute('aria-label', 'delete note ' + n.topic);
+      del.onclick = function () {
+        state.notes = state.notes.filter(function (x) { return x.id !== n.id; });
+        save();
+        render();
+      };
+
+      meta.appendChild(del);
+      li.appendChild(meta);
+      ul.appendChild(li);
+    });
+  }
+
+  function renderQs() {
+    var ul = $('qs');
+    ul.textContent = '';
+    if (!state.questions.length) {
+      ul.appendChild(el('li', 'empty', 'no open questions.'));
+      return;
+    }
+
+    state.questions.forEach(function (x) {
+      var li = el('li', 'q' + (x.done ? ' done' : ''));
+      var c = document.createElement('input');
+      c.type = 'checkbox';
+      c.checked = !!x.done;
+      c.setAttribute('aria-label', 'mark answered');
+      c.onchange = function () { x.done = c.checked; save(); renderQs(); };
+
+      var s = el('span', null, x.text);
+      var del = el('button', 'btn ghost', 'remove');
+      del.type = 'button';
+      del.onclick = function () {
+        state.questions = state.questions.filter(function (y) { return y.id !== x.id; });
+        save();
+        renderQs();
+      };
+
+      li.appendChild(c);
+      li.appendChild(s);
+      li.appendChild(del);
+      ul.appendChild(li);
+    });
+  }
+
+  function render() {
+    renderChips();
+    renderNotes();
+    renderQs();
+  }
+
+  /* ---------------------------------------------------------------
+     events
+  ---------------------------------------------------------------- */
+  $('note-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var t = $('note-topic').value.trim();
+    var l = $('note-lab').value.trim();
+    var s = $('note-summary').value.trim();
+    if (!t || !l || !s) return;
+
+    state.notes.push({ id: uid(), topic: t, lab: l, summary: s, ts: Date.now() });
+    save();
+    $('note-topic').value = '';
+    $('note-lab').value = '';
+    $('note-summary').value = '';
+    state.filter = 'all';
+    $('search').value = '';
+    render();
+  });
+
+  $('q-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('q-input').value.trim();
+    if (!v) return;
+    state.questions.unshift({ id: uid(), text: v, done: false });
+    save();
+    $('q-input').value = '';
+    renderQs();
+  });
+
+  $('search').addEventListener('input', renderNotes);
+
+  $('copy').addEventListener('click', function () {
+    var txt = state.notes.map(function (n) {
+      return n.topic + ' (' + n.lab + ', ' + fmt(n.ts) + ')\n' + n.summary;
+    }).join('\n\n') + (
+      state.questions.length
+        ? '\n\nquestions\n' + state.questions.map(function (q) { return (q.done ? '[x] ' : '[ ] ') + q.text; }).join('\n')
+        : ''
+    );
+    var note = $('copied');
+    try {
+      navigator.clipboard.writeText(txt).then(
+        function () { note.textContent = 'copied'; },
+        function () { note.textContent = 'copy was blocked'; }
+      );
+    } catch (e) {
+      note.textContent = 'copy was blocked';
+    }
+    setTimeout(function () { note.textContent = ''; }, 2500);
+  });
+
+  /* ---------------------------------------------------------------
+     init
+  ---------------------------------------------------------------- */
+  load();
+  render();
+})();

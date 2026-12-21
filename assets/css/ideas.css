@@ -786,3 +786,401 @@ body.protocol-postcards-page.light {
     transition: none !important;
   }
 }
+
+/* =========================
+   Security Learning Journal
+   ========================= */
+
+/* Base & Theme */
+.security-journal-page {
+  --sj-bg: #000;
+  --sj-panel: #0e0e10;
+  --sj-input: #000;
+  --sj-line: #26262a;
+  --sj-text: #f4f4f5;
+  --sj-muted: #8e8e96;
+  --sj-placeholder: #55555c;
+  --sj-accent: #9ad0ff;
+  --sj-on-accent: #000;
+  --sj-btn-hover: #fff;
+  --sj-display: "Comfortaa", "Quicksand", "Trebuchet MS", sans-serif;
+  --sj-body: "Lexend", "Segoe UI", system-ui, sans-serif;
+  background: var(--sj-bg);
+  color: var(--sj-text);
+  font-family: var(--sj-body);
+  font-weight: 300;
+  line-height: 1.7;
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: dark;
+}
+
+body.security-journal-page.light {
+  --sj-bg: #f5f5f5;
+  --sj-panel: #ffffff;
+  --sj-input: #fafafa;
+  --sj-line: #d4d4d8;
+  --sj-text: #111114;
+  --sj-muted: #52525b;
+  --sj-placeholder: #8a8a93;
+  --sj-accent: #1d6fc2;
+  --sj-on-accent: #ffffff;
+  --sj-btn-hover: #27272a;
+  color-scheme: light;
+}
+
+.security-journal-page *,
+.security-journal-page *::before,
+.security-journal-page *::after {
+  box-sizing: border-box;
+}
+
+.security-journal-page input:focus-visible,
+.security-journal-page textarea:focus-visible,
+.security-journal-page button:focus-visible {
+  outline: 2px solid var(--sj-accent);
+  outline-offset: 2px;
+}
+
+/* Header & Layout */
+.security-journal-main {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 40px 20px 56px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.security-journal-main > h1 {
+  margin: 0 0 -16px;
+  font-family: var(--sj-display);
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.security-journal-main > .sub {
+  margin: 0;
+  color: var(--sj-muted);
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+.security-journal-main h2 {
+  font-family: var(--sj-display);
+  font-weight: 600;
+  font-size: 1.3rem;
+  margin: 0;
+}
+
+.security-journal-main .goal {
+  margin: 0;
+  max-width: 36em;
+}
+
+.security-journal-main .warn {
+  margin: 0;
+  color: var(--sj-muted);
+  font-size: 0.95rem;
+  border-left: 2px solid var(--sj-line);
+  padding-left: 14px;
+}
+
+.security-journal-main .stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* New Note Form & Controls */
+.security-journal-main .card {
+  background: var(--sj-panel);
+  border: 1px solid var(--sj-line);
+  border-radius: 20px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.security-journal-main .note-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.security-journal-main .row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.security-journal-main label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  color: var(--sj-muted);
+}
+
+.security-journal-main input,
+.security-journal-main textarea {
+  font: inherit;
+  font-size: 16px;
+  color: var(--sj-text);
+  background: var(--sj-input);
+  border: 1px solid var(--sj-line);
+  border-radius: 12px;
+  padding: 11px 14px;
+  width: 100%;
+}
+
+.security-journal-main textarea {
+  resize: vertical;
+  min-height: 96px;
+  line-height: 1.55;
+}
+
+.security-journal-main input::placeholder,
+.security-journal-main textarea::placeholder {
+  color: var(--sj-placeholder);
+}
+
+.security-journal-main .btn {
+  font: inherit;
+  font-weight: 500;
+  font-size: 15px;
+  cursor: pointer;
+  border-radius: 999px;
+  padding: 10px 22px;
+  border: 1px solid var(--sj-text);
+  background: var(--sj-text);
+  color: var(--sj-bg);
+  align-self: flex-start;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.security-journal-main .btn:hover {
+  background: var(--sj-btn-hover);
+  border-color: var(--sj-btn-hover);
+}
+
+.security-journal-main .btn.ghost {
+  background: transparent;
+  color: var(--sj-muted);
+  border-color: var(--sj-line);
+  padding: 6px 14px;
+  font-size: 13px;
+}
+
+.security-journal-main .btn.ghost:hover {
+  color: var(--sj-text);
+  border-color: var(--sj-muted);
+  background: transparent;
+}
+
+/* Search, Filter Chips & Notes List */
+.security-journal-main .bar {
+  height: auto;
+  background: none;
+  border-radius: 0;
+  overflow: visible;
+  margin-bottom: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.security-journal-main .chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.security-journal-main .chip {
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  color: var(--sj-accent);
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 3px 12px;
+  transition: border-color 0.15s, color 0.15s, background 0.15s;
+}
+
+.security-journal-main .chip:hover {
+  color: var(--sj-accent);
+  border-color: var(--sj-line);
+}
+
+.security-journal-main .chip[aria-pressed="true"] {
+  background: var(--sj-accent);
+  border-color: var(--sj-accent);
+  color: var(--sj-on-accent);
+}
+
+.security-journal-main .notes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.security-journal-main .note {
+  background: var(--sj-panel);
+  border: 1px solid var(--sj-line);
+  border-radius: 20px;
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.security-journal-main .note h3 {
+  font-family: var(--sj-display);
+  font-weight: 600;
+  font-size: 1.2rem;
+  margin: 0;
+}
+
+.security-journal-main .note p {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.security-journal-main .meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 6px 14px;
+  margin-bottom: 0;
+  color: var(--sj-muted);
+  font-size: 13px;
+}
+
+.security-journal-main .tag {
+  color: var(--sj-accent);
+}
+
+.security-journal-main .ex {
+  border: 1px dashed var(--sj-muted);
+  border-radius: 999px;
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+.security-journal-main .spacer {
+  flex: 1;
+}
+
+.security-journal-main .empty {
+  color: var(--sj-muted);
+  margin: 0;
+}
+
+.security-journal-main .count {
+  color: var(--sj-muted);
+  font-size: 14px;
+  margin: 0;
+}
+
+/* Questions List */
+.security-journal-main .qform {
+  display: flex;
+  gap: 10px;
+}
+
+.security-journal-main .qform input {
+  flex: 1;
+  min-width: 0;
+}
+
+.security-journal-main .qs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.security-journal-main .q {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 300;
+  line-height: 1.6;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--sj-line);
+}
+
+.security-journal-main .q input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  margin: 5px 0 0;
+  accent-color: var(--sj-accent);
+  flex: none;
+  padding: 0;
+}
+
+.security-journal-main .q span {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+
+.security-journal-main .q.done span {
+  color: var(--sj-muted);
+  text-decoration: line-through;
+}
+
+/* Footer & Hints */
+.security-journal-main .sj-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  color: var(--sj-muted);
+  font-size: 14px;
+}
+
+.security-journal-main .hint {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--sj-muted);
+}
+
+.security-journal-main .sj-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Responsive & Motion */
+@media (max-width: 520px) {
+  .security-journal-main .row {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 420px) {
+  .security-journal-main {
+    padding: 28px 16px 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .security-journal-page *,
+  .security-journal-page *::before,
+  .security-journal-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
