@@ -1,5 +1,12 @@
+/* =================================================================
+   linux command deck
+   ================================================================= */
 (function () {
   'use strict';
+
+  var controlsEl = document.getElementById('controls');
+  var stageEl = document.getElementById('stage');
+  if (!controlsEl || !stageEl) return;
 
   /* ---------------------------------------------------------------
      question bank
@@ -479,9 +486,6 @@
   /* ---------------------------------------------------------------
      rendering
   ---------------------------------------------------------------- */
-  var controlsEl = document.getElementById('controls');
-  var stageEl = document.getElementById('stage');
-
   function renderControls() {
     controlsEl.textContent = '';
 
@@ -521,9 +525,9 @@
         h('p', { text: msg }),
         state.mode === 'review'
           ? h('button', {
-              class: 'btn primary', type: 'button', id: 'again-btn',
-              onclick: function () { state.mode = 'all'; startSession('mode-all'); }
-            }, 'back to all cards')
+            class: 'btn primary', type: 'button', id: 'again-btn',
+            onclick: function () { state.mode = 'all'; startSession('mode-all'); }
+          }, 'back to all cards')
           : null
       )
     );
@@ -550,9 +554,9 @@
           }, 'go again'),
           rc > 0 && state.mode !== 'review'
             ? h('button', {
-                class: 'btn', type: 'button',
-                onclick: function () { state.mode = 'review'; startSession('mode-review'); }
-              }, 'review flagged (' + rc + ')')
+              class: 'btn', type: 'button',
+              onclick: function () { state.mode = 'review'; startSession('mode-review'); }
+            }, 'review flagged (' + rc + ')')
             : null
         )
       )
@@ -653,4 +657,351 @@
   });
 
   startSession();
+})();
+
+/* =================================================================
+   protocol postcards
+   ================================================================= */
+(function () {
+  'use strict';
+
+  if (!document.querySelector('[data-diagram="dns"]')) return;
+
+  /* ---------------------------------------------------------------
+     postcard data
+  ---------------------------------------------------------------- */
+  var NS = 'http://www.w3.org/2000/svg';
+  var FONT = 'Comfortaa,system-ui,sans-serif';
+
+  var DATA = {
+    dns: {
+      actors: ['you', 'resolver', 'root', '.test tld', 'example.test'],
+      steps: [
+        { f: 0, t: 1, q: 1, title: 'ask for the address', note: 'your browser asks the resolver where example.test lives.', msg: '<em>query</em>  example.test  type A' },
+        { f: 1, t: 2, q: 1, title: 'ask a root server', note: 'the resolver has no answer cached, so it starts at the top.', msg: '<em>query</em>  example.test  type A' },
+        { f: 2, t: 1, q: 0, title: 'root points to .test', note: 'the root does not know the address. it names the servers in charge of .test.', msg: '<em>referral</em>  .test  ->  a.nic.test\n            a.nic.test  =  198.51.100.1' },
+        { f: 1, t: 3, q: 1, title: 'ask the .test servers', note: 'same question, one level down.', msg: '<em>query</em>  example.test  type A' },
+        { f: 3, t: 1, q: 0, title: 'tld points to the owner', note: 'the .test servers name who runs example.test.', msg: '<em>referral</em>  example.test  ->  ns1.example.test\n            ns1.example.test  =  198.51.100.53' },
+        { f: 1, t: 4, q: 1, title: "ask the owner's server", note: 'now the resolver asks the server that holds the real records.', msg: '<em>query</em>  example.test  type A' },
+        { f: 4, t: 1, q: 0, title: 'the real answer', note: 'the authoritative server returns the address and how long it may be reused.', msg: '<em>answer</em>  example.test  300  IN  A  203.0.113.42\n            ttl = 300 seconds' },
+        { f: 1, t: 0, q: 0, title: 'answer comes back to you', note: 'the resolver caches the result and hands it over. your browser can now connect.', msg: '<em>answer</em>  203.0.113.42\n            cached for 300 seconds' }
+      ]
+    },
+    http: {
+      actors: ['browser', 'server'],
+      steps: [
+        { f: 0, t: 1, q: 1, short: 'syn', title: 'knock on the door', note: 'tcp handshake, part 1. the browser asks to open a connection.', msg: '<em>tcp syn</em>  seq=1000\n         to 203.0.113.42 port 80' },
+        { f: 1, t: 0, q: 0, short: 'syn-ack', title: 'door opens', note: 'part 2. the server agrees and sends its own starting number.', msg: '<em>tcp syn-ack</em>  seq=5000  ack=1001' },
+        { f: 0, t: 1, q: 1, short: 'ack', title: 'connection ready', note: 'part 3. the browser confirms. both sides can now send data.', msg: '<em>tcp ack</em>  ack=5001\nconnection open' },
+        { f: 0, t: 1, q: 1, short: 'GET /hello.html', title: 'ask for the page', note: 'a plain text request: a method, a path, and a few headers.', msg: '<em>GET</em> /hello.html HTTP/1.1\nHost: example.test\nAccept: text/html' },
+        { f: 1, t: 0, q: 0, short: '200 ok + html', title: 'server replies', note: 'a status code, headers about the content, a blank line, then the content itself.', msg: 'HTTP/1.1 <em>200 OK</em>\nContent-Type: text/html\nContent-Length: 32\n\n<h1>hello from example.test</h1>' }
+      ]
+    }
+  };
+
+  var OSI_NAMES = ['application', 'presentation', 'session', 'transport', 'network', 'data link', 'physical'];
+  var OSI_UNITS = ['data', 'data', 'data', 'segment', 'packet', 'frame', 'bits'];
+  var OSI_COLS = ['#ff8fa3', '#ffa98f', '#ffc98f', '#e6e08f', '#a8e08f', '#8fe0c8', '#8fc4ff'];
+  var OSI_CHIPS = [
+    { l: 2, t: 'mac', c: 5 },
+    { l: 3, t: 'ip', c: 4 },
+    { l: 4, t: 'tcp', c: 3 },
+    { l: 5, t: 'sess', c: 2 }
+  ];
+  var OSI_STEPS = [
+    { title: 'the app writes the message', note: 'you type a message and press send. the chat app packs it into a small structured message.', msg: '<em>data</em>  {"to":"phone","text":"dinner at 8?"}' },
+    { title: 'encode and encrypt', note: 'text becomes bytes, then gets scrambled so only the phone can read it.', msg: '<em>data</em>  utf-8 text -> encrypted\n9f 3a c1 77 04 e8 5b 2d ...' },
+    { title: 'keep the conversation open', note: 'a session tracks which chat this belongs to and keeps the link alive.', msg: '<em>data</em>  session id 7c21  state open' },
+    { title: 'split and label for delivery', note: 'tcp adds ports so the right app gets it, and numbers so pieces arrive in order.', msg: '<em>segment</em>  src port 51234  dst port 7000\nseq 1  flags PSH,ACK  len 41' },
+    { title: 'add addresses', note: 'ip stamps the sender and receiver addresses so routers know where it is going.', msg: '<em>packet</em>  src 192.168.1.20  dst 192.168.1.35\nttl 64  protocol tcp' },
+    { title: 'frame it for the next hop', note: 'the data link adds hardware addresses for the next device on this network, and a check value to spot damage.', msg: '<em>frame</em>  dst mac aa:bb:cc:44:55:66\nsrc mac aa:bb:cc:11:22:33\ncheck value 0x5e1c' },
+    { title: 'send it as a signal', note: "the wifi chip turns bits into radio waves. the phone's chip turns them back into bits.", msg: '<em>bits</em>  1011 0010 0110 1100 ...\nsent as radio waves, 5 ghz wifi' }
+  ];
+
+  /* ---------------------------------------------------------------
+     svg & text helpers
+  ---------------------------------------------------------------- */
+  function el(name, attrs, parent) {
+    var node = document.createElementNS(NS, name);
+    for (var k in attrs) node.setAttribute(k, attrs[k]);
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  function esc(msg) {
+    return msg
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/&lt;em>|<em>/g, '<em>')
+      .replace(/&lt;\/em>/g, '</em>');
+  }
+
+  function createStepItem(num, title, subtitle, note, msg, onPick) {
+    var li = document.createElement('li');
+    li.className = 'step';
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+
+    var badge = document.createElement('span');
+    badge.className = 'n';
+    badge.textContent = num;
+
+    var body = document.createElement('span');
+    var heading = document.createElement('span');
+    heading.className = 't';
+    heading.textContent = title;
+
+    var who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = subtitle;
+
+    var desc = document.createElement('span');
+    desc.className = 'note';
+    desc.textContent = note;
+
+    heading.appendChild(who);
+    body.appendChild(heading);
+    body.appendChild(desc);
+    btn.appendChild(badge);
+    btn.appendChild(body);
+
+    var pre = document.createElement('pre');
+    pre.innerHTML = esc(msg);
+
+    li.appendChild(btn);
+    li.appendChild(pre);
+    btn.addEventListener('click', onPick);
+    return li;
+  }
+
+  /* ---------------------------------------------------------------
+     sequence diagrams (dns & http)
+  ---------------------------------------------------------------- */
+  function drawSequence(box, id) {
+    var d = DATA[id];
+    var n = d.actors.length;
+    var W = 400;
+    var rowH = n > 2 ? 42 : 54;
+    var top = 58;
+    var H = top + d.steps.length * rowH + 8;
+    var mx = n > 2 ? 44 : 70;
+    var gap = (W - 2 * mx) / (n - 1);
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+    var xs = d.actors.map(function (_, i) { return mx + i * gap; });
+
+    d.actors.forEach(function (name, i) {
+      var x = xs[i];
+      var w = Math.max(60, name.length * 7.2 + 22);
+      el('line', { x1: x, y1: 38, x2: x, y2: H - 4, stroke: 'var(--pp-guide)', 'stroke-width': 1.5, 'stroke-dasharray': '3 5' }, svg);
+      el('rect', { x: x - w / 2, y: 8, width: w, height: 28, rx: 14, fill: 'var(--pp-surface)', stroke: 'var(--c)', 'stroke-width': 1.5 }, svg);
+      var t = el('text', { x: x, y: 26, 'text-anchor': 'middle', fill: 'var(--pp-text)', 'font-size': 11, 'font-weight': 700, 'font-family': FONT }, svg);
+      t.textContent = name;
+    });
+
+    d.steps.forEach(function (s, i) {
+      var g = el('g', { 'data-i': i, class: 'arrow' }, svg);
+      var y = top + i * rowH + rowH / 2 - 4;
+      var x1 = xs[s.f];
+      var x2 = xs[s.t];
+      var dir = x2 > x1 ? 1 : -1;
+      var ex = x2 - dir * 3;
+      var tip = x2 - dir * 9;
+
+      el('line', { x1: x1 + dir * 3, y1: y, x2: tip + dir * 1, y2: y, class: 'ln', stroke: 'var(--c)', 'stroke-width': 2.5, 'stroke-linecap': 'round', 'stroke-dasharray': s.q ? 'none' : '6 5' }, g);
+      el('path', { d: 'M' + ex + ' ' + y + ' L' + (ex - dir * 9) + ' ' + (y - 5) + ' L' + (ex - dir * 9) + ' ' + (y + 5) + ' Z', fill: 'var(--c)', class: 'hd' }, g);
+
+      var mxp = (x1 + x2) / 2;
+      if (Math.abs(x2 - x1) >= 150 && s.short) {
+        var lt = el('text', { x: mxp, y: y - 12, 'text-anchor': 'middle', fill: 'var(--pp-label)', 'font-size': 10.5, 'font-family': FONT }, g);
+        lt.textContent = s.short;
+        el('circle', { cx: x1 + dir * 20, cy: y, r: 0 }, g);
+      }
+
+      var bx = Math.abs(x2 - x1) >= 150 ? x1 + dir * 22 : mxp;
+      el('circle', { cx: bx, cy: y, r: 10, fill: 'var(--pp-badge)', stroke: 'var(--c)', 'stroke-width': 1.5, class: 'bd' }, g);
+      var nt = el('text', { x: bx, y: y + 3.8, 'text-anchor': 'middle', 'font-size': 10.5, 'font-weight': 700, fill: 'var(--c)', 'font-family': FONT, class: 'bt' }, g);
+      nt.textContent = i + 1;
+    });
+
+    box.appendChild(svg);
+    return svg;
+  }
+
+  function buildSequence(id) {
+    var box = document.querySelector('[data-diagram="' + id + '"]');
+    var list = document.querySelector('[data-steps="' + id + '"]');
+    var d = DATA[id];
+    var svg = drawSequence(box, id);
+    var items = [];
+
+    function pick(k) {
+      items.forEach(function (li, i) {
+        var on = i === k;
+        li.setAttribute('data-on', on ? '1' : '0');
+        li.firstChild.setAttribute('aria-expanded', on ? 'true' : 'false');
+      });
+      svg.querySelectorAll('.arrow').forEach(function (g, i) {
+        var on = i === k;
+        g.style.opacity = on ? '1' : '.4';
+        g.querySelector('.ln').setAttribute('stroke-width', on ? 4 : 2.5);
+        g.querySelector('.bd').setAttribute('fill', on ? 'var(--c)' : 'var(--pp-badge)');
+        g.querySelector('.bt').setAttribute('fill', on ? 'var(--pp-on-accent)' : 'var(--c)');
+      });
+    }
+
+    d.steps.forEach(function (s, i) {
+      var li = createStepItem(
+        i + 1,
+        s.title,
+        d.actors[s.f] + '  to  ' + d.actors[s.t],
+        s.note,
+        s.msg,
+        function () { pick(i); }
+      );
+      list.appendChild(li);
+      items.push(li);
+    });
+
+    svg.querySelectorAll('.arrow').forEach(function (g, i) {
+      g.style.cursor = 'pointer';
+      g.addEventListener('click', function () { pick(i); });
+    });
+
+    pick(0);
+  }
+
+  /* ---------------------------------------------------------------
+     osi model stack & chips
+  ---------------------------------------------------------------- */
+  function buildOsi() {
+    var box = document.querySelector('[data-diagram="osi"]');
+    var list = document.querySelector('[data-steps="osi"]');
+    var chipBox = document.getElementById('osi-chips');
+    var W = 400;
+    var rowH = 44;
+    var bh = 36;
+    var top = 52;
+    var H = top + 7 * rowH + 36;
+    var bw = 168;
+    var lx = 8;
+    var rx = 224;
+    var svg = el('svg', { viewBox: '0 0 ' + W + ' ' + H, 'aria-hidden': 'true', focusable: 'false' });
+
+    [['laptop', lx + bw / 2], ['phone', rx + bw / 2]].forEach(function (d) {
+      el('rect', { x: d[1] - 40, y: 8, width: 80, height: 28, rx: 14, fill: 'var(--pp-surface)', stroke: 'var(--c)', 'stroke-width': 1.5 }, svg);
+      var t = el('text', { x: d[1], y: 26, 'text-anchor': 'middle', fill: 'var(--pp-text)', 'font-size': 11, 'font-weight': 700, 'font-family': FONT }, svg);
+      t.textContent = d[0];
+    });
+
+    var rows = [];
+    for (var i = 0; i < 7; i++) {
+      var y = top + i * rowH;
+      var col = OSI_COLS[i];
+      var layer = 7 - i;
+      var g = el('g', { 'data-i': i, style: 'cursor:pointer' }, svg);
+      var peer = el('line', {
+        x1: lx + bw, y1: y + bh / 2, x2: rx, y2: y + bh / 2,
+        stroke: col, 'stroke-width': i === 6 ? 3 : 1.5,
+        'stroke-dasharray': i === 6 ? 'none' : '4 4',
+        opacity: i === 6 ? 1 : .5, 'stroke-linecap': 'round'
+      }, g);
+
+      var row = { peer: peer, bars: [], txt: [], chev: [], col: col };
+      [0, 1].forEach(function (side) {
+        var x = side ? rx : lx;
+        var r = el('rect', { x: x, y: y, width: bw, height: bh, rx: 12, fill: 'var(--pp-surface)', stroke: col, 'stroke-width': 1.5 }, g);
+        var t = el('text', { x: x + 14, y: y + 22.5, fill: 'var(--pp-text)', 'font-size': 11.5, 'font-weight': 700, 'font-family': FONT }, g);
+        t.textContent = layer + '  ' + OSI_NAMES[i];
+        var cx = x + bw - 18;
+        var cy = y + bh / 2;
+        var dPath = side
+          ? 'M' + (cx - 5) + ' ' + (cy + 3) + ' L' + cx + ' ' + (cy - 3) + ' L' + (cx + 5) + ' ' + (cy + 3)
+          : 'M' + (cx - 5) + ' ' + (cy - 3) + ' L' + cx + ' ' + (cy + 3) + ' L' + (cx + 5) + ' ' + (cy - 3);
+        var c = el('path', { d: dPath, fill: 'none', stroke: col, 'stroke-width': 2, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, g);
+        row.bars.push(r);
+        row.txt.push(t);
+        row.chev.push(c);
+      });
+      rows.push(row);
+    }
+
+    var air = el('text', { x: 200, y: top + 6 * rowH + bh + 16, 'text-anchor': 'middle', fill: 'var(--pp-muted)', 'font-size': 10, 'font-family': FONT }, svg);
+    air.textContent = 'wifi';
+    box.appendChild(svg);
+
+    function renderChips(k) {
+      var layer = 7 - k;
+      var out = [];
+      OSI_CHIPS.forEach(function (d) { if (layer <= d.l) out.push([d.t, OSI_COLS[d.c]]); });
+      out.push([layer === 7 ? 'msg' : 'msg*', OSI_COLS[layer === 7 ? 0 : 1]]);
+      if (layer <= 2) out.push(['fcs', OSI_COLS[5]]);
+      if (layer === 1) out.push(['~ wifi ~', OSI_COLS[6]]);
+
+      chipBox.innerHTML = '';
+      out.forEach(function (o) {
+        var s = document.createElement('span');
+        s.className = 'chip';
+        s.style.background = o[1];
+        s.textContent = o[0];
+        chipBox.appendChild(s);
+      });
+
+      var note = document.createElement('span');
+      note.style.cssText = 'color:var(--pp-muted);font-weight:400;padding:6px 4px';
+      note.textContent = layer === 7 ? '' : '* encrypted';
+      chipBox.appendChild(note);
+    }
+
+    var items = [];
+    function pick(k) {
+      items.forEach(function (li, i) {
+        li.setAttribute('data-on', i === k ? '1' : '0');
+        li.firstChild.setAttribute('aria-expanded', i === k ? 'true' : 'false');
+      });
+      rows.forEach(function (r, i) {
+        var on = i === k;
+        r.bars.forEach(function (b, s) {
+          b.setAttribute('fill', on ? r.col : 'var(--pp-surface)');
+          b.setAttribute('stroke-width', on ? 2.5 : 1.5);
+          b.style.opacity = on ? '1' : '.7';
+          r.txt[s].setAttribute('fill', on ? '#0b0b10' : 'var(--pp-text)');
+          r.chev[s].setAttribute('stroke', on ? '#0b0b10' : r.col);
+        });
+        if (i !== 6) {
+          r.peer.setAttribute('stroke-dasharray', on ? 'none' : '4 4');
+          r.peer.setAttribute('opacity', on ? 1 : .5);
+          r.peer.setAttribute('stroke-width', on ? 3 : 1.5);
+        }
+      });
+      renderChips(k);
+    }
+
+    OSI_STEPS.forEach(function (s, i) {
+      var li = createStepItem(
+        7 - i,
+        s.title,
+        'layer ' + (7 - i) + ' ' + OSI_NAMES[i] + '  ·  unit: ' + OSI_UNITS[i],
+        s.note,
+        s.msg,
+        function () { pick(i); }
+      );
+      li.style.setProperty('--c', OSI_COLS[i]);
+      list.appendChild(li);
+      items.push(li);
+    });
+
+    svg.querySelectorAll('g[data-i]').forEach(function (g) {
+      g.addEventListener('click', function () { pick(+g.getAttribute('data-i')); });
+    });
+
+    pick(0);
+  }
+
+  /* ---------------------------------------------------------------
+     init
+  ---------------------------------------------------------------- */
+  buildSequence('dns');
+  buildSequence('http');
+  buildOsi();
 })();
