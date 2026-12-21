@@ -1,76 +1,83 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
-  <meta name="description" content="A private, searchable notebook for security concepts, questions, and lessons from legal practice labs.">
+  <meta name="description"
+    content="A private, searchable notebook for security concepts, questions, and lessons from legal practice labs.">
   <title>security learning journal</title>
   <link rel="stylesheet" href="/assets/css/main.css">
   <link rel="stylesheet" href="/assets/css/ideas.css">
 </head>
+
 <body class="security-journal-page">
-<div class="top-bar">
-  <a href="/playground/" class="back-link">← back</a>
-  <div class="theme-icon">
-    <i class="fas fa-moon"></i>
-  </div>
-</div>
-<main class="security-journal-main">
-  <h1>security learning journal</h1>
-  <p class="sub">a private, searchable notebook for security concepts, questions, and lessons from legal practice labs.</p>
-
-  <p class="goal">the goal is to make learning easier to revisit. each note captures what a concept means, where it was practised, and what to explore next.</p>
-  <p class="warn">keep entries focused on authorized labs and systems you have permission to test.</p>
-
-  <section class="card" aria-labelledby="new-h">
-    <h2 id="new-h">new note</h2>
-    <form class="note-form" id="note-form" autocomplete="off">
-      <div class="row">
-        <label for="note-topic">topic
-          <input id="note-topic" list="topic-list" maxlength="40" placeholder="e.g. sql injection" required>
-          <datalist id="topic-list"></datalist>
-        </label>
-        <label for="note-lab">source lab
-          <input id="note-lab" maxlength="80" placeholder="e.g. practice lab name" required>
-        </label>
-      </div>
-      <label for="note-summary">short summary
-        <textarea id="note-summary" maxlength="600" placeholder="what it means, what was confusing, what to explore next" required></textarea>
-      </label>
-      <button class="btn" type="submit">save note</button>
-    </form>
-  </section>
-
-  <section class="stack" aria-labelledby="notes-h">
-    <h2 id="notes-h">notes</h2>
-    <div class="bar">
-      <input id="search" type="search" placeholder="search notes" aria-label="search notes">
-      <div class="chips" id="chips" role="group" aria-label="filter by topic"></div>
+  <div class="top-bar">
+    <a href="/playground/" class="back-link">← back</a>
+    <div class="theme-icon">
+      <i class="fas fa-moon"></i>
     </div>
-    <p class="count" id="count" aria-live="polite"></p>
-    <ul class="notes" id="notes"></ul>
-  </section>
+  </div>
+  <main class="security-journal-main">
+    <h1>security learning journal</h1>
+    <p class="sub">a private, searchable notebook for security concepts, questions, and lessons from legal practice
+      labs.</p>
 
-  <section class="stack" aria-labelledby="q-h">
-    <h2 id="q-h">questions to come back to</h2>
-    <form class="qform" id="q-form" autocomplete="off">
-      <input id="q-input" maxlength="160" placeholder="add a question" aria-label="add a question" required>
-      <button class="btn" type="submit">add</button>
-    </form>
-    <ul class="qs" id="qs"></ul>
-  </section>
+    <p class="goal">the goal is to make learning easier to revisit. each note captures what a concept means, where it
+      was practised, and what to explore next.</p>
+    <p class="warn">keep entries focused on authorized labs and systems you have permission to test.</p>
 
-  <footer class="sj-foot">
-    <span class="hint">notes stay in this browser on this device. clearing site data removes them.</span>
-    <span class="sj-actions">
-      <button class="btn ghost" id="copy" type="button">copy all as text</button>
-      <span id="copied" aria-live="polite"></span>
-    </span>
-  </footer>
-  <noscript>this journal needs JavaScript to save and search notes.</noscript>
-</main>
+    <section class="card" aria-labelledby="new-h">
+      <h2 id="new-h">new note</h2>
+      <form class="note-form" id="note-form" autocomplete="off">
+        <div class="row">
+          <label for="note-topic">topic
+            <input id="note-topic" list="topic-list" maxlength="40" placeholder="e.g. sql injection" required>
+            <datalist id="topic-list"></datalist>
+          </label>
+          <label for="note-lab">source lab
+            <input id="note-lab" maxlength="80" placeholder="e.g. practice lab name" required>
+          </label>
+        </div>
+        <label for="note-summary">short summary
+          <textarea id="note-summary" maxlength="600"
+            placeholder="what it means, what was confusing, what to explore next" required></textarea>
+        </label>
+        <button class="btn" type="submit">save note</button>
+      </form>
+    </section>
+
+    <section class="stack" aria-labelledby="notes-h">
+      <h2 id="notes-h">notes</h2>
+      <div class="bar">
+        <input id="search" type="search" placeholder="search notes" aria-label="search notes">
+        <div class="chips" id="chips" role="group" aria-label="filter by topic"></div>
+      </div>
+      <p class="count" id="count" aria-live="polite"></p>
+      <ul class="notes" id="notes"></ul>
+    </section>
+
+    <section class="stack" aria-labelledby="q-h">
+      <h2 id="q-h">questions to come back to</h2>
+      <form class="qform" id="q-form" autocomplete="off">
+        <input id="q-input" maxlength="160" placeholder="add a question" aria-label="add a question" required>
+        <button class="btn" type="submit">add</button>
+      </form>
+      <ul class="qs" id="qs"></ul>
+    </section>
+
+    <footer class="sj-foot">
+      <span class="hint">notes stay in this browser on this device. clearing site data removes them.</span>
+      <span class="sj-actions">
+        <button class="btn ghost" id="copy" type="button">copy all as text</button>
+        <span id="copied" aria-live="polite"></span>
+      </span>
+    </footer>
+    <noscript>this journal needs JavaScript to save and search notes.</noscript>
+  </main>
   <script src="/assets/js/main.js"></script>
   <script src="/assets/js/ideas.js"></script>
 </body>
+
 </html>
