@@ -42,7 +42,6 @@ body {
   --primary-button-fill-color: var(--google-blue-600);
   --primary-button-text-color: #fff;
   --quiet-background-color: rgb(32, 33, 36);
-  ;
   --secondary-button-border-color: var(--google-gray-500);
   --secondary-button-fill-color: #fff;
   --secondary-button-hover-border-color: var(--google-gray-600);
@@ -53,10 +52,6 @@ body {
   background: var(--background-color);
   color: var(--text-color);
   word-wrap: break-word;
-}
-
-.hidden {
-  display: none;
 }
 
 html {
@@ -72,7 +67,7 @@ html {
 }
 
 .icon-offline {
-  content: -webkit-image-set(url(/images/game/sprite_0.png) 1x, url(/images/game/sprite_0.png) 2x);
+  content: -webkit-image-set(url(/assets/images/game/sprite_0.png) 1x, url(/assets/images/game/sprite_0.png) 2x);
   position: relative;
 }
 
@@ -90,7 +85,7 @@ html {
   max-width: 600px;
   padding-top: 100px;
   width: 100%;
-  font-style: system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
 }
 
 .offline .runner-container {
@@ -126,7 +121,7 @@ html {
 }
 
 .content-pb {
-  font-style: system-ui, sans-serif;
+  font-family: system-ui, sans-serif;
   color: #9AA0A6;
 }
 

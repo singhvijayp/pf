@@ -2,15 +2,17 @@
 const themeIcon = document.querySelector('.theme-icon');
 if (themeIcon) {
     // Load saved theme
-    if (localStorage.getItem('theme') === 'light') {
-        document.body.classList.add('light');
-        themeIcon.innerHTML = '<i class="fas fa-sun"></i>';
-    }
+    try {
+        if (localStorage.getItem('theme') === 'light') {
+            document.body.classList.add('light');
+            themeIcon.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+    } catch (e) { /* storage unavailable */ }
     // Toggle theme
     themeIcon.addEventListener('click', () => {
         document.body.classList.toggle('light');
         const isLight = document.body.classList.contains('light');
-        localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        try { localStorage.setItem('theme', isLight ? 'light' : 'dark'); } catch (e) { /* storage unavailable */ }
         themeIcon.innerHTML = isLight
             ? '<i class="fas fa-sun"></i>'
             : '<i class="fas fa-moon"></i>';
@@ -23,12 +25,12 @@ if (photoCard) {
     const photo = photoCard.querySelector('img');
     const photos = [
         {
-            src: '../assets/images/me/usual.jpg',
+            src: '/assets/images/me/usual.jpg',
             alt: 'Me in casual clothes',
             caption: 'me, usually'
         },
         {
-            src: '../assets/images/me/traditionals.jpg',
+            src: '/assets/images/me/traditionals.jpg',
             alt: 'Me wearing traditional clothes',
             caption: 'me but in traditionals'
         }

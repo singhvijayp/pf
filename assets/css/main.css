@@ -98,7 +98,7 @@ a {
 }
 
 .theme-icon {
-    color: #a1a1aa;
+    color: var(--muted);
     font-size: 1.8rem;
     cursor: pointer;
     padding: 0.55rem 0.7rem;
@@ -192,7 +192,7 @@ a {
 
 .group-tag {
     font-size: 2rem;
-    color: #71717a;
+    color: var(--muted2);
 }
 
 .bottom-link::after {
@@ -207,7 +207,7 @@ a {
 
 .quote {
     font-size: 1.6rem;
-    color: #a1a1aa;
+    color: var(--muted);
     opacity: 1;
     transition: opacity 0.3s ease;
 }
@@ -224,7 +224,7 @@ a {
     justify-content: center;
     margin-top: 2rem;
     margin-bottom: 1rem;
-    color: white;
+    color: var(--text);
     font-size: 2rem;
     opacity: 0;
     filter: blur(10px);
@@ -269,7 +269,7 @@ a {
 
 .group-note {
     font-size: 1.1rem;
-    color: #71717a;
+    color: var(--muted);
 }
 
 .socials {
@@ -619,7 +619,7 @@ a {
 
 .about-intro h1 {
     margin: 0;
-    color: #deddd7;
+    color: var(--text);
     font-size: clamp(2rem, 6vw, 3.5rem);
     letter-spacing: -0.045em;
     line-height: 1.15;
@@ -2369,6 +2369,12 @@ body.malware-page.light .malware-main .like {
     border: 1px solid #27272a;
     border-radius: 14px;
     padding: 1.5rem;
+}
+
+body.light .play-card,
+body.light .recommend-section,
+body.light .uses-section {
+    border-color: rgba(0, 0, 0, 0.12);
 }
 
 .uses-label {
