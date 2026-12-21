@@ -64,16 +64,13 @@ html {
   -webkit-user-select: none;
   user-select: none;
   display: inline-block;
+  background-repeat: no-repeat;
+  background-size: 100%;
 }
 
 .icon-offline {
   content: -webkit-image-set(url(/assets/images/game/sprite_0.png) 1x, url(/assets/images/game/sprite_0.png) 2x);
   position: relative;
-}
-
-.icon {
-  background-repeat: no-repeat;
-  background-size: 100%;
 }
 
 /* Offline Page & Game */
@@ -144,7 +141,6 @@ html {
 
 /* Responsive & Theme Overrides */
 @media (max-width: 1024px) {
-
   .suggested-left>#control-buttons,
   .suggested-right>#control-buttons {
     float: none;
@@ -162,26 +158,7 @@ html {
   }
 }
 
-@media (prefers-color-scheme: dark) {
-  body {
-    --background-color: var(--google-gray-900);
-    --error-code-color: var(--google-gray-500);
-    --heading-color: var(--google-gray-500);
-    --link-color: var(--google-blue-300);
-    --primary-button-fill-color-active: rgb(129, 162, 208);
-    --primary-button-fill-color: var(--google-blue-300);
-    --primary-button-text-color: var(--google-gray-900);
-    --quiet-background-color: var(--background-color);
-    --secondary-button-border-color: var(--google-gray-700);
-    --secondary-button-fill-color: var(--google-gray-900);
-    --secondary-button-hover-fill-color: rgb(48, 51, 57);
-    --secondary-button-text-color: var(--google-blue-300);
-    --small-link-color: var(--google-blue-300);
-    --text-color: var(--google-gray-500);
-  }
-}
-
-@media (prefers-color-scheme: light) {
+@media (prefers-color-scheme: dark), (prefers-color-scheme: light) {
   body {
     --background-color: var(--google-gray-900);
     --error-code-color: var(--google-gray-500);

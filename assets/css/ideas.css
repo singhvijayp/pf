@@ -778,7 +778,6 @@ body.protocol-postcards-page.light {
 }
 
 @media (prefers-reduced-motion: reduce) {
-
   .protocol-postcards-page *,
   .protocol-postcards-page *::before,
   .protocol-postcards-page *::after {
