@@ -1251,10 +1251,10 @@
     var txt = state.notes.map(function (n) {
       return n.topic + ' (' + n.lab + ', ' + fmt(n.ts) + ')\n' + n.summary;
     }).join('\n\n') + (
-      state.questions.length
-        ? '\n\nquestions\n' + state.questions.map(function (q) { return (q.done ? '[x] ' : '[ ] ') + q.text; }).join('\n')
-        : ''
-    );
+        state.questions.length
+          ? '\n\nquestions\n' + state.questions.map(function (q) { return (q.done ? '[x] ' : '[ ] ') + q.text; }).join('\n')
+          : ''
+      );
     var note = $('copied');
     try {
       navigator.clipboard.writeText(txt).then(
